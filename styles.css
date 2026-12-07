@@ -550,3 +550,6 @@ body.mobile-menu-open{overflow:hidden}
 .cta #waitlist button{grid-column:1/-1;justify-self:center;min-width:260px}
 @media(max-width:700px){.cta #waitlist{grid-template-columns:1fr 1fr}.cta #waitlist select{grid-column:1/-1}}
 @media(max-width:520px){.cta #waitlist{grid-template-columns:1fr}.cta #waitlist select{grid-column:auto}.cta #waitlist button{width:100%;min-width:0}}
+
+/* Three membership tiers, preserving the existing mobile stack. */
+@media(min-width:901px){.membership-cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1320px}}
