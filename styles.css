@@ -553,3 +553,6 @@ body.mobile-menu-open{overflow:hidden}
 
 /* Three membership tiers, preserving the existing mobile stack. */
 @media(min-width:901px){.membership-cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1320px}}
+
+/* Phased membership release */
+.locked-tier{cursor:default}.locked-tier .locked-cta{opacity:.55;cursor:not-allowed;pointer-events:none;width:100%}.locked-tier .capacity-meter{min-height:48px;display:flex;align-items:center}.locked-tier .capacity-label{line-height:1.5}
