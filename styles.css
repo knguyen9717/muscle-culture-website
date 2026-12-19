@@ -556,3 +556,6 @@ body.mobile-menu-open{overflow:hidden}
 
 /* Phased membership release */
 .locked-tier{cursor:default}.locked-tier .locked-cta{opacity:.55;cursor:not-allowed;pointer-events:none;width:100%}.locked-tier .capacity-meter{min-height:48px;display:flex;align-items:center}.locked-tier .capacity-label{line-height:1.5}
+
+/* Membership gift showcase */
+.member-gifts{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1320px;margin:28px auto}.member-gift{padding:clamp(20px,3vw,36px);border:1px solid #303030;background:linear-gradient(135deg,#171717,#090909);text-align:left}.founder-gift{border-color:#652326}.member-gift h3{font:800 clamp(26px,3vw,42px)/1.05 "Barlow Condensed",sans-serif;margin:10px 0 12px;color:#fff}.member-gift h3 span{color:var(--red)}.member-gift p:not(.eyebrow){color:#bdbdbd;line-height:1.6;margin:0}.member-gift .eyebrow{margin:0}@media(max-width:700px){.member-gifts{grid-template-columns:1fr;gap:12px;margin:20px auto}}
