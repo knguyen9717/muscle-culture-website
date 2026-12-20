@@ -69,11 +69,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><filter id="lnk-logo-colors" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  -2 0 0 0 1  -2 0 0 0 1  0 0 0 1 0"/></filter></defs></svg>
 <header class="nav">
 
-  <nav><a class="active" href="index.html#top">HOME</a><a href="index.html#founders">MEMBERSHIP</a><a href="index.html#athletes">ATHLETES</a><a href="gallery.html">GALLERY</a><a href="index.html#contact">CONTACT</a></nav>
+  <nav><a class="active" href="index.html#top">HOME</a><a href="index.html#founders">MEMBERSHIP</a><a href="passes.html">PASSES</a><a href="index.html#athletes">ATHLETES</a><a href="gallery.html">GALLERY</a><a href="index.html#contact">CONTACT</a></nav>
   <a class="btn btn-nav" href="#founders">JOIN THE FOUNDING 100</a>
   <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span><span></span></button>
 </header>
-  <div class="mobile-nav" id="mobile-navigation" aria-hidden="true"><a href="index.html#top">HOME</a><a href="index.html#founders">MEMBERSHIP</a><a href="index.html#athletes">ATHLETES</a><a href="gallery.html">GALLERY</a><a href="index.html#contact">CONTACT</a><a class="mobile-nav-cta" href="index.html#founders">JOIN THE FOUNDING 100</a></div>
+  <div class="mobile-nav" id="mobile-navigation" aria-hidden="true"><a href="index.html#top">HOME</a><a href="index.html#founders">MEMBERSHIP</a><a href="passes.html">PASSES</a><a href="index.html#athletes">ATHLETES</a><a href="gallery.html">GALLERY</a><a href="index.html#contact">CONTACT</a><a class="mobile-nav-cta" href="index.html#founders">JOIN THE FOUNDING 100</a></div>
 
 
 <main id="top">
@@ -246,42 +246,8 @@
     </div>
   </div>
 
-  <div class="passes-section">
-    <div class="subsection-heading centered">
-      <p class="eyebrow">JUST VISITING?</p>
-      <h3>SHORT-TERM PASSES</h3>
-      <p>Visiting Lincoln, training with a friend, or want to experience LNK Physique before becoming a member? Choose the access that fits your stay.</p>
-    </div>
-    <div class="pass-cards">
-      <article class="pass-card selectable-option" data-plan="Day Pass">
-        <span class="plan-kicker">24-HOUR ACCESS</span>
-        <h4>DAY PASS</h4>
-        <div class="pass-price"><sup>$</sup><strong>15</strong><small>+ TAX</small></div>
-        <p>One full day of access.</p>
-        <div class="mini-benefits"><p>Full facility access for 24 hours</p><p>Great for travelers and first-time visits</p><p>Experience LNK Physique before joining</p></div>
-        <a class="btn btn-ghost" href="#contact">GET A DAY PASS</a>
-      </article>
-      <article class="pass-card featured-pass selectable-option" data-plan="Week Pass">
-        <span class="best-value">BEST VALUE</span>
-        <span class="plan-kicker">7 DAYS ACCESS</span>
-        <h4>WEEK PASS</h4>
-        <div class="pass-price"><sup>$</sup><strong>35</strong><small>+ TAX</small></div>
-        <p>Seven consecutive days of access.</p>
-        <div class="mini-benefits"><p>7 days of full facility access</p><p>Better value than multiple day passes</p><p>Ideal for extended stays or trial periods</p></div>
-        <a class="btn" href="#contact">GET A WEEK PASS</a>
-      </article>
-      <article class="pass-card selectable-option" data-plan="Month Pass">
-        <span class="plan-kicker">30 DAYS ACCESS</span>
-        <h4>MONTH PASS</h4>
-        <div class="pass-price"><sup>$</sup><strong>100</strong><small>+ TAX</small></div>
-        <p>Thirty consecutive days of access.</p>
-        <div class="mini-benefits"><p>30 days of full facility access</p><p>Ideal for longer visits</p><p>No long-term membership commitment</p></div>
-        <a class="btn btn-ghost" href="#contact">GET A MONTH PASS</a>
-      </article>
-    </div>
-  </div>
-
-  <p class="membership-disclaimer">No annual fees. A $55 one-time enrollment fee applies to all memberships, including Founding 100, Early Access, Regular, and prepaid plans. Short-term day, week, and month passes are not memberships and do not carry an enrollment fee. Membership benefits, pricing, and final terms will be established before presale. Recovery services are planned for a future phase.</p>
+  <div class="subsection-heading centered" style="margin-top:32px"><p>Not ready to commit? <a href="passes.html" style="color:var(--red);text-decoration:underline">Explore our short-term passes.</a></p></div>
+  <p class="membership-disclaimer">No annual fees. One-time enrollment fees are shown on each membership plan. Short-term day, week, and month passes are not memberships and do not carry an enrollment fee. Membership benefits, pricing, and final terms will be established before presale. Recovery services are planned for a future phase.</p>
 </section>
 
 <section id="athletes" class="athletes section athlete-feature-section">
@@ -325,7 +291,7 @@
 <option value="LNK Couples" disabled>LNK COUPLES — $150/MONTH (LOCKED)</option>
 <option value="LNK Family 3" disabled>LNK FAMILY 3 — $210/MONTH (LOCKED)</option>
 <option value="LNK Family 4" disabled>LNK FAMILY 4 — $280/MONTH (LOCKED)</option>
-      <option value="Not Sure Yet">NOT SURE YET</option>
+      <option value="Day Pass">DAY PASS — $15</option><option value="Week Pass">WEEK PASS — $35</option><option value="Month Pass">MONTH PASS — $100</option><option value="Not Sure Yet">NOT SURE YET</option>
     </select>
     <button class="btn" type="submit">JOIN THE WAITLIST</button>
   </form>
@@ -361,4 +327,4 @@ document.querySelectorAll('.membership-cards .tier-benefits').forEach(list=>{
  list.after(b);b.addEventListener('click',e=>{e.stopPropagation();const open=list.classList.toggle('expanded');b.textContent=open?'Show fewer benefits −':'View all benefits +';b.setAttribute('aria-expanded',String(open));});
 });
 </script>
-</body></html>
+<script>const passInterest={day:"Day Pass",week:"Week Pass",month:"Month Pass"}[new URLSearchParams(location.search).get("pass")];if(passInterest)document.getElementById("membership-interest").value=passInterest;</script></body></html>
