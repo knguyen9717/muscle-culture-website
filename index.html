@@ -9,6 +9,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261219-mobile2" />
+<style>
+@media(max-width:800px){
+.member-gifts{grid-template-columns:1fr;gap:10px;margin:18px auto}
+.member-gifts .member-gift{display:grid;grid-template-columns:minmax(90px,32%) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;row-gap:5px;padding:12px;align-items:start;align-content:center}
+.member-gifts .member-gift img{grid-column:1;grid-row:1/4;width:100%!important;height:auto!important;margin:0!important;align-self:center}
+.member-gifts .member-gift .eyebrow{grid-column:2;font-size:10px;line-height:1.2;letter-spacing:1px;margin:0}
+.member-gifts .member-gift h3{grid-column:2;font-size:clamp(19px,5vw,26px);line-height:1.02;margin:0}
+.member-gifts .member-gift p:not(.eyebrow){grid-column:2;font-size:12px;line-height:1.4;margin:0;text-wrap:pretty}
+.member-gifts .gift-desktop-copy{display:none}
+.member-gifts .gift-mobile-copy{display:inline}
+}
+@media(min-width:801px){.member-gifts .gift-mobile-copy{display:none}}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><filter id="lnk-logo-colors" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  -2 0 0 0 1  -2 0 0 0 1  0 0 0 1 0"/></filter></defs></svg>
@@ -46,13 +59,13 @@
       <img src="assets/Founding%20100%20Shield%20Patch%20on%20Backpack.png" alt="LNK Physique premium gym backpack with Founding 100 patch" loading="lazy" width="220" height="220" style="display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto 20px;border-radius:4px;">
       <p class="eyebrow">EXCLUSIVE TO THE FOUNDING 100</p>
       <h3>MORE THAN A MEMBERSHIP.<br><span style="white-space:nowrap">A LEGACY.</span></h3>
-      <p>Join the first 100 members and receive a complimentary premium tactical-style gym backpack designed for dedicated lifters. Multiple storage compartments, a dedicated bottle pocket, and a spacious design keep your daily training essentials organized. Finished with the LNK Physique logo and exclusive Founding 100 patch.</p>
+      <p><span class="gift-desktop-copy">Join the first 100 members and receive a complimentary premium tactical-style gym backpack designed for dedicated lifters. Multiple storage compartments, a dedicated bottle pocket, and a spacious design keep your daily training essentials organized. Finished with the LNK Physique logo and exclusive Founding 100 patch.</span><span class="gift-mobile-copy">Premium gym backpack with the exclusive Founding 100 patch. Complimentary for our first 100 members.</span></p>
     </article>
     <article class="member-gift mystery-gift">
       <img src="assets/LNK%20Physique%20Welcome%20Box.png" alt="Closed LNK Physique mystery welcome box" loading="lazy" width="220" height="220" style="display:block;width:min(100%,220px);height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto 20px;border-radius:4px;">
       <p class="eyebrow">EVERY NEW MEMBER</p>
       <h3>YOUR FIRST <span>SURPRISE.</span></h3>
-      <p>Every new member receives a complimentary mystery welcome box. What's inside? You'll find out when you join. Short-term passes are excluded.</p>
+      <p><span class="gift-desktop-copy">Every new member receives a complimentary mystery welcome box. What's inside? You'll find out when you join. Short-term passes are excluded.</span><span class="gift-mobile-copy">A complimentary mystery welcome box for every new member. Short-term passes excluded.</span></p>
     </article>
   </section>
 
