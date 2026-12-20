@@ -37,6 +37,28 @@
 .plan-slider-dots button[aria-current="true"]:after{background:#e3131c;width:20px;border-radius:5px}
 }
 </style>
+<style>
+.desktop-benefit-toggle{display:none}
+@media(min-width:801px){
+.membership-cards{display:flex!important;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:14px!important;align-items:stretch;max-width:1120px;margin-inline:auto}
+.membership-cards::-webkit-scrollbar{display:none}
+.membership-cards>.membership-card{flex:0 0 calc((100% - 28px)/3);min-width:0;min-height:0;padding:18px 20px;scroll-snap-align:start}
+.membership-cards .founding-tier{border-color:#8d171b!important}
+.membership-cards .tier-price strong{font-size:54px}
+.membership-cards .tier-benefits{margin:8px 0}
+.membership-cards .tier-benefits p{font-size:13px;padding:6px 0;margin:0}
+.membership-cards .tier-benefits:not(.expanded) p:nth-child(n+4){display:none}
+.desktop-benefit-toggle{display:block;background:none;border:0;color:#bbb;text-decoration:underline;font:600 12px Inter,sans-serif;padding:10px 0 16px;cursor:pointer}
+.membership-cards .btn{font-size:14px;padding:12px 8px;margin-left:0}
+.plan-slider-controls.desktop-monthly{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto;color:#aaa;font:600 12px Inter,sans-serif}
+.desktop-monthly button{background:#141414;color:#fff;border:1px solid #444;border-radius:4px;min-width:36px;min-height:36px;font-size:20px;cursor:pointer}
+.desktop-monthly button:disabled{opacity:.3}
+.desktop-monthly .plan-slider-dots{display:flex;gap:5px}
+.desktop-monthly .plan-slider-dots button{min-width:22px;border:0;background:none;display:grid;place-items:center}
+.desktop-monthly .plan-slider-dots button:after{content:"";width:8px;height:8px;border-radius:50%;background:#666}
+.desktop-monthly .plan-slider-dots button[aria-current="true"]:after{background:#e3131c;width:20px;border-radius:5px}
+}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><filter id="lnk-logo-colors" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  -2 0 0 0 1  -2 0 0 0 1  0 0 0 1 0"/></filter></defs></svg>
@@ -272,16 +294,23 @@
 <script>
 document.querySelectorAll('.membership-cards,.prepaid-cards,.pass-cards').forEach((track,i)=>{
  const slides=Array.from(track.children); if(slides.length<2)return;
- const controls=document.createElement('div');controls.className='plan-slider-controls';
+ const controls=document.createElement('div');controls.className='plan-slider-controls'+(track.matches('.membership-cards')?' desktop-monthly':'');
  controls.innerHTML='<button type="button" aria-label="Previous plan">‹</button><div class="plan-slider-dots"></div><span aria-live="polite"></span><button type="button" aria-label="Next plan">›</button>';
  track.before(controls);
  const [prev,next]=[controls.firstElementChild,controls.lastElementChild];
  const dots=controls.querySelector('.plan-slider-dots'), status=controls.querySelector('span');
  let active=0;
- const go=n=>{n=Math.max(0,Math.min(slides.length-1,n));track.scrollTo({left:slides[n].offsetLeft-slides[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
+ const maxIndex=()=>track.matches('.membership-cards')&&matchMedia('(min-width:801px)').matches?Math.max(0,slides.length-3):slides.length-1;
+ const go=n=>{n=Math.max(0,Math.min(maxIndex(),n));track.scrollTo({left:slides[n].offsetLeft-slides[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
  slides.forEach((slide,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+slide.dataset.plan);b.addEventListener('click',()=>go(n));dots.append(b)});
- function sync(){active=slides.reduce((best,s,n)=>Math.abs(s.offsetLeft-slides[0].offsetLeft-track.scrollLeft)<Math.abs(slides[best].offsetLeft-slides[0].offsetLeft-track.scrollLeft)?n:best,0);prev.disabled=active===0;next.disabled=active===slides.length-1;status.textContent=(active+1)+' / '+slides.length+' · SWIPE';Array.from(dots.children).forEach((b,n)=>b.setAttribute('aria-current',String(n===active)));}
+ function sync(){active=slides.reduce((best,s,n)=>Math.abs(s.offsetLeft-slides[0].offsetLeft-track.scrollLeft)<Math.abs(slides[best].offsetLeft-slides[0].offsetLeft-track.scrollLeft)?n:best,0);prev.disabled=active===0;next.disabled=active>=maxIndex();status.textContent=maxIndex()===0?'ALL '+slides.length+' PLANS':(active+1)+' / '+(maxIndex()+1)+' · SWIPE';Array.from(dots.children).forEach((b,n)=>{b.hidden=n>maxIndex();b.style.display=n>maxIndex()?'none':'';b.setAttribute('aria-current',String(n===active));});}
  prev.onclick=()=>go(active-1);next.onclick=()=>go(active+1);track.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();
+});
+</script>
+<script>
+document.querySelectorAll('.membership-cards .tier-benefits').forEach(list=>{
+ const b=document.createElement('button');b.type='button';b.className='desktop-benefit-toggle';b.textContent='View all benefits +';b.setAttribute('aria-expanded','false');
+ list.after(b);b.addEventListener('click',e=>{e.stopPropagation();const open=list.classList.toggle('expanded');b.textContent=open?'Show fewer benefits −':'View all benefits +';b.setAttribute('aria-expanded',String(open));});
 });
 </script>
 </body></html>
