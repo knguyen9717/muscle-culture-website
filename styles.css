@@ -168,8 +168,8 @@
 .tier-price span{padding-bottom:6px;font:700 11px/1 Inter,sans-serif;color:#888;letter-spacing:.06em}
 .tier-sub{min-height:30px;margin:7px 0 18px!important;font:800 11px/1.4 Inter,sans-serif!important;letter-spacing:.07em;color:#888!important}
 .tier-benefits{margin-bottom:26px;border-top:1px solid #282828}
-.tier-benefits p{position:relative;margin:0!important;padding:11px 0 11px 20px;border-bottom:1px solid #202020;color:#c7c7c7!important;font-size:12px!important;line-height:1.35!important}
-.tier-benefits p:before{content:"✓";position:absolute;left:0;color:#e51b23;font-weight:900}
+.tier-benefits p{position:relative;margin:0!important;padding:11px 0 11px 0;border-bottom:1px solid #202020;color:#c7c7c7!important;font-size:12px!important;line-height:1.35!important}
+.tier-benefits p:before{content:none}
 .membership-card .btn{margin-top:auto;text-align:center}
 .membership-disclaimer{margin:20px 0 0!important;text-align:center;color:#666!important;font-size:10px!important;letter-spacing:.04em}
 @media(max-width:900px){.membership-cards{grid-template-columns:1fr}.membership-card{min-height:0}.tier-sub{min-height:0}}
@@ -205,8 +205,8 @@
 .prepaid-card .pass-price strong{font-size:28px;color:#aaa}
 .prepaid-card>p,.pass-card>p{margin:0 0 18px!important;color:#8f8f8f!important;font-size:12px!important}
 .mini-benefits{margin:5px 0 24px;border-top:1px solid #252525}
-.mini-benefits p{position:relative;margin:0!important;padding:12px 0 12px 20px;border-bottom:1px solid #202020;color:#bbb!important;font-size:11px!important;line-height:1.4!important}
-.mini-benefits p:before{content:"✓";position:absolute;left:0;color:#e51b23;font-weight:900}
+.mini-benefits p{position:relative;margin:0!important;padding:12px 0 12px 0;border-bottom:1px solid #202020;color:#bbb!important;font-size:11px!important;line-height:1.4!important}
+.mini-benefits p:before{content:none}
 .prepaid-card .btn,.pass-card .btn{margin-top:auto;text-align:center}
 @media(max-width:900px){.pass-cards{grid-template-columns:1fr}.prepaid-cards{grid-template-columns:1fr}.prepaid-card,.pass-card{min-height:0}}
 
