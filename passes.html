@@ -126,4 +126,11 @@ document.querySelectorAll('.membership-cards,.prepaid-cards,.pass-cards').forEac
  function sync(){active=slides.reduce((best,s,n)=>Math.abs(s.offsetLeft-slides[0].offsetLeft-track.scrollLeft)<Math.abs(slides[best].offsetLeft-slides[0].offsetLeft-track.scrollLeft)?n:best,0);prev.disabled=active===0;next.disabled=active>=maxIndex();status.textContent=maxIndex()===0?'ALL '+slides.length+' PLANS':(active+1)+' / '+(maxIndex()+1)+' · SWIPE';Array.from(dots.children).forEach((b,n)=>{b.hidden=n>maxIndex();b.style.display=n>maxIndex()?'none':'';b.setAttribute('aria-current',String(n===active));});}
  prev.onclick=()=>go(active-1);next.onclick=()=>go(active+1);track.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();
 });
+</script><script>
+document.querySelectorAll('.pass-cards .selectable-option').forEach(card=>{
+ card.tabIndex=0;
+ function select(){document.querySelectorAll('.pass-cards .selectable-option').forEach(item=>item.classList.toggle('selected',item===card));}
+ card.addEventListener('click',e=>{if(!e.target.closest('a,button'))select();});
+ card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select();}});
+});
 </script></body></html>
