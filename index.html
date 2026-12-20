@@ -83,7 +83,7 @@
 }
 @media(min-width:801px){.mobile-benefit-toggle{display:none}}
 </style>
-<style>@media(min-width:801px){.prepaid-cards .mini-benefits:not(.expanded) p:nth-child(n+4){display:none}.prepaid-cards .mobile-benefit-toggle{display:block;background:none;border:0;color:#bbb;text-decoration:underline;font:600 12px Inter,sans-serif;padding:10px 0 16px;cursor:pointer}.prepaid-cards .prepaid-card{min-height:0!important}.prepaid-cards{align-items:start}}</style></head>
+<style>@media(min-width:801px){.prepaid-cards .mini-benefits:not(.expanded) p:nth-child(n+4){display:none}.prepaid-cards .mobile-benefit-toggle{display:block;background:none;border:0;color:#bbb;text-decoration:underline;font:600 12px Inter,sans-serif;padding:10px 0 16px;cursor:pointer}.prepaid-cards .prepaid-card{min-height:0!important}.prepaid-cards{align-items:start}}</style><style>@media(max-width:800px){.prepaid-cards .mobile-benefit-toggle,.membership-cards .desktop-benefit-toggle{display:block!important;flex:none;min-height:44px;width:100%;position:relative;z-index:2;touch-action:manipulation}.prepaid-cards,.membership-cards{height:auto!important;align-items:flex-start!important}.prepaid-cards .mini-benefits.expanded p,.membership-cards .tier-benefits.expanded p{display:block!important}.prepaid-cards .mini-benefits:not(.expanded) p:nth-child(n+4){display:none!important}}</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs><filter id="lnk-logo-colors" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  -2 0 0 0 1  -2 0 0 0 1  0 0 0 1 0"/></filter></defs></svg>
 <header class="nav">
@@ -356,7 +356,7 @@ document.querySelectorAll('.mini-benefits').forEach(list=>{if(list.children.leng
 document.querySelectorAll('.membership-cards,.prepaid-cards,.pass-cards').forEach(track=>{
  const slides=[...track.children];const mobile=matchMedia('(max-width:800px)');
  function fit(){if(!mobile.matches){track.style.height='';return;}const active=slides.reduce((a,b)=>Math.abs(b.offsetLeft-slides[0].offsetLeft-track.scrollLeft)<Math.abs(a.offsetLeft-slides[0].offsetLeft-track.scrollLeft)?b:a,slides[0]);if(active)track.style.height=Math.ceil(active.getBoundingClientRect().height)+'px';}
- const observer=new ResizeObserver(fit);slides.forEach(s=>observer.observe(s));track.addEventListener('scroll',fit,{passive:true});window.addEventListener('resize',fit);fit();
+ if(typeof ResizeObserver==='undefined')return;const observer=new ResizeObserver(fit);slides.forEach(s=>observer.observe(s));track.addEventListener('scroll',fit,{passive:true});window.addEventListener('resize',fit);fit();
 });
 </script>
 <script type="module">import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm';const db=createClient('https://vyhkjednmzjompdsjwrl.supabase.co','sb_publishable__r7L6JiSfc5g6uwfKpvWeQ_fncGufCS');
