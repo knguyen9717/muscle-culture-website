@@ -25,9 +25,9 @@
 <style>
 .plan-slider-controls{display:none}
 @media(max-width:800px){
-.membership-cards,.prepaid-cards{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px!important;align-items:flex-start;overscroll-behavior-x:contain}
-.membership-cards::-webkit-scrollbar,.prepaid-cards::-webkit-scrollbar{display:none}
-.membership-cards>.membership-card,.prepaid-cards>.prepaid-card{flex:0 0 100%;min-width:0;max-width:100%;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding:20px!important}
+.membership-cards,.prepaid-cards,.pass-cards{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px!important;align-items:flex-start;overscroll-behavior-x:contain}
+.membership-cards::-webkit-scrollbar,.prepaid-cards::-webkit-scrollbar,.pass-cards::-webkit-scrollbar{display:none}
+.membership-cards>.membership-card,.prepaid-cards>.prepaid-card,.pass-cards>.pass-card{flex:0 0 100%;min-width:0;max-width:100%;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding:20px!important}
 .plan-slider-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;color:#aaa;font:600 12px Inter,sans-serif}
 .plan-slider-controls button{background:#141414;color:#fff;border:1px solid #444;border-radius:4px;min-width:44px;min-height:44px;font-size:22px;cursor:pointer}
 .plan-slider-controls button:disabled{opacity:.3}
@@ -270,7 +270,7 @@
 </footer>
 <script src="script.js"></script>
 <script>
-document.querySelectorAll('.membership-cards,.prepaid-cards').forEach((track,i)=>{
+document.querySelectorAll('.membership-cards,.prepaid-cards,.pass-cards').forEach((track,i)=>{
  const slides=Array.from(track.children); if(slides.length<2)return;
  const controls=document.createElement('div');controls.className='plan-slider-controls';
  controls.innerHTML='<button type="button" aria-label="Previous plan">‹</button><div class="plan-slider-dots"></div><span aria-live="polite"></span><button type="button" aria-label="Next plan">›</button>';
