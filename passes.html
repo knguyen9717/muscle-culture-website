@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261220-checkspacing" />
+  <link rel="stylesheet" href="styles.css?v=20261220-mobilecompact" />
 <style>
 @media(max-width:800px){
 .member-gifts{grid-template-columns:1fr;gap:10px;margin:18px auto}
@@ -64,7 +64,26 @@
 .tier-benefits p,.mini-benefits p{padding-left:24px!important}
 .tier-benefits p::before,.mini-benefits p::before{left:0;width:16px;text-align:left}
 </style>
-<style>.standalone-passes{padding-top:120px;min-height:75vh}.standalone-passes .passes-section{margin-top:0}.standalone-passes .subsection-heading{text-align:center}.standalone-passes .membership-disclaimer{text-align:center;margin-top:28px}</style></head>
+<style>.standalone-passes{padding-top:120px;min-height:75vh}.standalone-passes .passes-section{margin-top:0}.standalone-passes .subsection-heading{text-align:center}.standalone-passes .membership-disclaimer{text-align:center;margin-top:28px}</style><style>
+@media(max-width:800px){
+.membership-cards,.prepaid-cards,.pass-cards{position:relative;align-items:flex-start!important;max-width:100%;min-width:0}
+.membership-cards>.membership-card,.prepaid-cards>.prepaid-card,.pass-cards>.pass-card{min-height:0!important;padding:16px!important}
+.membership-card h3,.prepaid-card h4,.pass-card h4{font-size:30px!important;overflow-wrap:anywhere}
+.membership-cards .tier-price strong,.prepaid-cards .prepaid-price strong,.pass-cards .pass-price strong{font-size:48px!important}
+.tier-benefits,.mini-benefits{margin:10px 0!important}
+.tier-benefits p,.mini-benefits p{padding:7px 0 7px 24px!important;font-size:12px!important}
+.tier-benefits:not(.expanded) p:nth-child(n+4),.mini-benefits:not(.expanded) p:nth-child(n+4){display:none}
+.desktop-benefit-toggle,.mobile-benefit-toggle{display:block;background:none;border:0;color:#bbb;text-decoration:underline;font:600 12px Inter,sans-serif;padding:12px 0;min-height:44px;cursor:pointer}
+.membership-cards .btn,.prepaid-cards .btn,.pass-cards .btn{font-size:14px!important;padding:12px 8px!important;margin-left:0!important;white-space:normal}
+.plan-slider-controls{gap:4px!important}
+.plan-slider-dots{gap:2px!important}
+.plan-slider-dots button{min-width:24px!important}
+.special-memberships .tier-tag{white-space:normal}
+.standalone-passes{padding-top:90px!important}
+}
+@media(min-width:801px){.mobile-benefit-toggle{display:none}}
+</style>
+</head>
 <body><header class="nav">
 
   <nav><a href="index.html#top">HOME</a><a href="index.html#founders">MEMBERSHIP</a><a class="active" href="passes.html">PASSES</a><a href="index.html#athletes">ATHLETES</a><a href="gallery.html">GALLERY</a><a href="index.html#contact">CONTACT</a></nav>
@@ -133,4 +152,17 @@ document.querySelectorAll('.pass-cards .selectable-option').forEach(card=>{
  card.addEventListener('click',e=>{if(!e.target.closest('a,button'))select();});
  card.addEventListener('keydown',e=>{if(e.target===card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select();}});
 });
-</script></body></html>
+</script><script>
+document.querySelectorAll('.prepaid-cards .mini-benefits,.pass-cards .mini-benefits').forEach(list=>{
+ if(list.children.length<=3)return;
+ const b=document.createElement('button');b.type='button';b.className='mobile-benefit-toggle';b.textContent='View all benefits +';b.setAttribute('aria-expanded','false');list.after(b);
+ b.addEventListener('click',e=>{e.stopPropagation();const open=list.classList.toggle('expanded');b.textContent=open?'Show fewer benefits −':'View all benefits +';b.setAttribute('aria-expanded',String(open));});
+});
+document.querySelectorAll('.mini-benefits').forEach(list=>{if(list.children.length<=3)list.classList.add('expanded')});
+document.querySelectorAll('.membership-cards,.prepaid-cards,.pass-cards').forEach(track=>{
+ const slides=[...track.children];const mobile=matchMedia('(max-width:800px)');
+ function fit(){if(!mobile.matches){track.style.height='';return;}const active=slides.reduce((a,b)=>Math.abs(b.offsetLeft-slides[0].offsetLeft-track.scrollLeft)<Math.abs(a.offsetLeft-slides[0].offsetLeft-track.scrollLeft)?b:a,slides[0]);if(active)track.style.height=Math.ceil(active.getBoundingClientRect().height)+'px';}
+ const observer=new ResizeObserver(fit);slides.forEach(s=>observer.observe(s));track.addEventListener('scroll',fit,{passive:true});window.addEventListener('resize',fit);fit();
+});
+</script>
+</body></html>
